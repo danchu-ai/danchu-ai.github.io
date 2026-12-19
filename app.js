@@ -12,7 +12,7 @@
     u = String(u).trim();
     if (!u) return "";
     if (u.indexOf("javascript:") === 0 || u.indexOf("data:") === 0) return "";
-    if (/^(files|assets)\//.test(u) || u.charAt(0) === "/" || u.indexOf("./") === 0) return u;
+    if (/^(files|assets|p)\//.test(u) || u.charAt(0) === "/" || u.indexOf("./") === 0) return u;
     try {
       var x = new URL(u, location.href);
       if (x.protocol === "https:" || x.protocol === "http:") return x.href;
@@ -70,10 +70,12 @@
 
   function renderHandout(b) {
     var pdf = safeUrl(b.pdf);
+    var page = safeUrl(b.href);
     var btn = pdf
       ? '<a class="btn" href="' + esc(pdf) + '" download' + trackAttr("handout:" + (b.id || b.no)) + ">PDF 받기</a>"
       : '<span class="btn wait">PDF 준비 중</span>';
-    return '<article class="card" data-q="' + esc([b.no, b.tag, b.title, b.body].join(" ")) + '">' +
+    if (page) btn += '<a class="btn sub" href="' + esc(page) + '">이 편만 보기</a>';
+    return '<article class="card" id="' + esc(b.id || "") + '" data-q="' + esc([b.no, b.tag, b.title, b.body].join(" ")) + '">' +
       stickers(b.stickers) +
       '<div class="no">' + esc(b.no || "") + (b.tag ? " · " + esc(b.tag) : "") + "</div>" +
       "<h3>" + esc(b.title) + "</h3>" +
@@ -129,9 +131,9 @@
       html += "</div></article>";
       return html;
     }
-    var href = ig || pdf;
+    var href = ig || safeUrl(b.href) || pdf;
     if (!href) return "";
-    return '<a class="thumb" href="' + esc(href) + '"' + (ig ? ' target="_blank" rel="noopener noreferrer"' : " download") +
+    return '<a class="thumb" href="' + esc(href) + '"' + (ig ? ' target="_blank" rel="noopener noreferrer"' : (href === pdf ? " download" : "")) +
       trackAttr("reel:" + (b.id || "")) + ' data-q="' + q + '">' +
       (thumb ? '<img src="' + esc(thumb) + '" alt="" width="64" height="64" loading="lazy">' : "") +
       "<span><b>" + esc(b.title) + "</b><small>" + esc(b.date || "") + (ig ? " · 릴스" : " · 정리본") + "</small></span></a>";
@@ -374,6 +376,10 @@
     if (page.seo && page.seo.title) document.title = page.seo.title;
     render(page);
     loadAnalytics(page);
+    if (location.hash) {
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView({ block: "start" });
+    }
   }).catch(function () {
     app.innerHTML = '<main class="wrap"><h1>단추 정리본</h1><p>목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p></main>';
   });

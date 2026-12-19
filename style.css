@@ -189,6 +189,7 @@ h1 em { font-style: normal; color: var(--terr); }
 .sec h2 { margin: 0; font-size: 15px; font-weight: 800; }
 .sec p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
+.card { scroll-margin-top: 16px; }
 .card {
   background: var(--card);
   border: 3px solid var(--line);

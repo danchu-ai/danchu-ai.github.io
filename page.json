@@ -1,0 +1,140 @@
+{
+  "url": "https://dongeui.github.io/danchu-ai/",
+  "seo": {
+    "title": "단추 정리본 · @danchu.ai",
+    "description": "단추 릴스에서 말한 정리본 PDF를 받아 가는 곳",
+    "image": "assets/og.jpg"
+  },
+  "profile": {
+    "name": "단추",
+    "handle": "@danchu.ai",
+    "label": "정리본",
+    "title_lines": ["릴스에서 말한", "정리본,", "여기서 받아 가세요"],
+    "title_em": "정리본",
+    "lead": "영상 한 편마다 한 장씩. 로그인·가입 없이 바로 받을 수 있어요.",
+    "avatar": "assets/avatar.webp",
+    "closing": "저와 같이 AI 단추를 하나씩 채워보아요, 안녕!",
+    "closing_em": "안녕"
+  },
+  "notice": "정리본은 로그인 없이 받아요. 새 편이 나오면 맨 위에 한 장 더합니다.",
+  "search": true,
+  "sns": [
+    { "kind": "instagram", "href": "https://www.instagram.com/danchu.ai/", "label": "인스타그램" },
+    { "kind": "blog", "href": "https://danchu-log.tistory.com/", "label": "블로그" }
+  ],
+  "analytics": {
+    "goatcounter": ""
+  },
+  "inquiry": {
+    "formspree": "",
+    "fallback_label": "인스타로 이야기하기",
+    "fallback_href": "https://www.instagram.com/danchu.ai/"
+  },
+  "blocks": [
+    {
+      "type": "section",
+      "id": "handouts",
+      "label": "정리본"
+    },
+    {
+      "type": "handout",
+      "id": "pdf-token",
+      "no": "01",
+      "tag": "PDF 토큰",
+      "title": "PDF 한 장 올렸는데 토큰이 왜 이렇게 줄었을까",
+      "body": "PDF를 마크다운으로 바꿔 올리는 법. 설치·변환 명령과 AI에 붙여 넣을 지시문까지.",
+      "pdf": "files/pdf-token.pdf",
+      "stickers": ["NEW"],
+      "show_from": "2026-12-19"
+    },
+    {
+      "type": "handout",
+      "id": "life-scam",
+      "no": "02",
+      "tag": "사칭 문자",
+      "title": "사칭 문자, 누르기 전에 확인하는 순서",
+      "body": "링크는 누르지 않기, 보호나라로 확인하기, 눌렀다면 할 일. 기관 안내 출처를 같이 적었어요.",
+      "pdf": "files/life-scam.pdf"
+    },
+    {
+      "type": "handout",
+      "id": "insta-view",
+      "no": "03",
+      "tag": "클로드 인스타 보기",
+      "title": "클로드에게 인스타를 맡겼다, 단 보기만",
+      "body": "릴스를 열어 보고 표만 채우게 한 방법. 분석 칸과 '보기만' 지시 문장을 담았어요.",
+      "pdf": "files/insta-view.pdf"
+    },
+    {
+      "type": "text",
+      "body": "어려우면 정리본을 AI한테 그대로 붙여 넣고 \"하나씩 알려줘\"라고만 해도 돼요."
+    },
+    {
+      "type": "divider",
+      "style": "stitch"
+    },
+    {
+      "type": "section",
+      "id": "reels",
+      "label": "최신 릴스",
+      "lead": "최근 편입니다. 영상 주소가 생기면 여기서 바로 볼 수 있어요."
+    },
+    {
+      "type": "reel",
+      "id": "reel-pdf-token",
+      "title": "PDF 한 장 올렸는데 토큰이 왜 이렇게 줄었을까",
+      "date": "2026-12-19",
+      "thumb": "assets/avatar.webp",
+      "instagram": "",
+      "youtube": "",
+      "pdf": "files/pdf-token.pdf"
+    },
+    {
+      "type": "reel",
+      "id": "reel-life-scam",
+      "title": "사칭 문자, 누르기 전에 확인하는 순서",
+      "date": "2026-12-19",
+      "thumb": "assets/avatar.webp",
+      "instagram": "",
+      "youtube": "",
+      "pdf": "files/life-scam.pdf"
+    },
+    {
+      "type": "reel",
+      "id": "reel-insta-view",
+      "title": "클로드에게 인스타를 맡겼다, 단 보기만",
+      "date": "2026-12-19",
+      "thumb": "assets/avatar.webp",
+      "instagram": "",
+      "youtube": "",
+      "pdf": "files/insta-view.pdf"
+    },
+    {
+      "type": "divider",
+      "style": "stitch"
+    },
+    {
+      "type": "section",
+      "id": "more",
+      "label": "더 보기"
+    },
+    {
+      "type": "link",
+      "style": "button",
+      "title": "단추 블로그",
+      "href": "https://danchu-log.tistory.com/",
+      "body": "글로 다시 읽는 사용법"
+    },
+    {
+      "type": "link",
+      "style": "thumb",
+      "title": "인스타그램 @danchu.ai",
+      "href": "https://www.instagram.com/danchu.ai/",
+      "body": "릴스와 다음 편",
+      "thumb": "assets/avatar.webp"
+    },
+    {
+      "type": "inquiry"
+    }
+  ]
+}

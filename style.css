@@ -402,6 +402,8 @@ form.ask textarea { min-height: 96px; resize: vertical; }
 
 footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 13px; }
 footer b { color: var(--ink); }
+footer .aside { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+footer .aside a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 .bye { display: block; margin-top: 6px; font-size: 17px; color: var(--ink); font-weight: 700; line-height: 1.4; }
 .bye span { color: var(--terr); }
 .share { margin-top: 10px; }

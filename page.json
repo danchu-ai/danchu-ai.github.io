@@ -1,14 +1,14 @@
 {
-  "url": "https://dongeui.github.io/danchu-ai/",
+  "url": "https://danchu-ai.github.io/",
   "seo": {
-    "title": "단추 정리본 · @danchu.ai",
+    "title": "단추 정리본 · @danchu_ai",
     "description": "첫 정리본 곧 올라와요",
     "empty_description": "첫 정리본 곧 올라와요",
     "image": "assets/og.jpg"
   },
   "profile": {
     "name": "단추",
-    "handle": "@danchu.ai",
+    "handle": "@danchu_ai",
     "label": "정리본",
     "title_lines": [
       "릴스에서 말한",
@@ -27,22 +27,22 @@
   "sns": [
     {
       "kind": "instagram",
-      "href": "https://www.instagram.com/danchu.ai/",
+      "href": "https://www.instagram.com/danchu_ai/",
       "label": "인스타그램"
-    },
-    {
-      "kind": "blog",
-      "href": "https://danchu-log.tistory.com/",
-      "label": "블로그"
     }
   ],
+  "footer_link": {
+    "label": "단추 블로그",
+    "note": "만들면서 막혔던 고민을 길게 적어 둔 곳",
+    "href": "https://danchu-log.tistory.com/"
+  },
   "analytics": {
     "goatcounter": ""
   },
   "inquiry": {
     "formspree": "",
     "fallback_label": "인스타로 이야기하기",
-    "fallback_href": "https://www.instagram.com/danchu.ai/"
+    "fallback_href": "https://www.instagram.com/danchu_ai/"
   },
   "blocks": [
     {
@@ -65,16 +65,9 @@
     },
     {
       "type": "link",
-      "style": "button",
-      "title": "단추 블로그",
-      "href": "https://danchu-log.tistory.com/",
-      "body": "글로 다시 읽는 사용법"
-    },
-    {
-      "type": "link",
       "style": "thumb",
-      "title": "인스타그램 @danchu.ai",
-      "href": "https://www.instagram.com/danchu.ai/",
+      "title": "인스타그램 @danchu_ai",
+      "href": "https://www.instagram.com/danchu_ai/",
       "body": "릴스와 다음 편",
       "thumb": "assets/avatar.webp"
     },

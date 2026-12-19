@@ -310,7 +310,14 @@
     if (em) bye = bye.replace(esc(em), "<span>" + esc(em) + "</span>");
     html += "<footer><b>" + esc(p.handle || p.name || "") + "</b> · 새 편이 나오면 여기에 한 장씩 더해요.";
     if (closing) html += '<span class="bye">' + bye + "</span>";
-    html += '<div class="share"><button class="iconbtn" type="button" id="share">이 페이지 공유</button></div></footer></main>';
+    var fl = page.footer_link || {};
+    var aside = "";
+    if (safeUrl(fl.href)) {
+      aside = '<p class="aside"><a href="' + esc(safeUrl(fl.href)) + '" target="_blank" rel="noopener noreferrer"' +
+        trackAttr("footer:" + (fl.label || "link")) + ">" + esc(fl.label || "") + "</a>" +
+        (fl.note ? " — " + esc(fl.note) : "") + "</p>";
+    }
+    html += '<div class="share"><button class="iconbtn" type="button" id="share">이 페이지 공유</button></div>' + aside + "</footer></main>";
     app.innerHTML = html;
     bind(page);
   }

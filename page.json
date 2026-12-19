@@ -59,10 +59,6 @@
       "style": "stitch"
     },
     {
-      "type": "divider",
-      "style": "stitch"
-    },
-    {
       "type": "section",
       "id": "more",
       "label": "더 보기"

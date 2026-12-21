@@ -228,6 +228,29 @@ h1 em { font-style: normal; color: var(--terr); }
 }
 .btn.sub { background: transparent; color: var(--terr); border: 2px solid var(--terr); }
 .btn.wait { background: var(--line); color: var(--muted); cursor: default; }
+.top3 {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 16px 8px;
+  margin: 0 0 16px;
+  box-shadow: var(--shadow);
+}
+.top3 h2 { font-size: 16px; margin: 0 0 10px; }
+.top3 ol { list-style: none; margin: 0; padding: 0; }
+.top3 li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+}
+.top3 li:first-child { border-top: 0; }
+.top3 a { text-decoration: none; }
+.top3 small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.top3 .btn.sub { min-height: 36px; padding: 4px 12px; font-size: 13px; }
+
 .stickers {
   position: absolute;
   top: 12px;
@@ -415,4 +438,21 @@ footer .aside a { color: var(--muted); text-decoration: underline; text-underlin
 }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
+}
+button.btn { font-family: inherit; }
+.copynote { font-size: 13px; color: var(--muted); margin: 14px 0 8px; }
+.copybox {
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  user-select: all;
+  -webkit-user-select: all;
 }

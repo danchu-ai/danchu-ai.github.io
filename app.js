@@ -68,6 +68,51 @@
     return /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
   }
 
+  function renderTop3(b) {
+    var items = b.items || [];
+    if (!items.length) return "";
+    return '<section class="top3" data-q="' + esc((b.label || "Top 3") + " " + items.map(function (it) { return [it.no, it.title].join(" "); }).join(" ")) + '">' +
+      "<h2>" + esc(b.label || "많이 받은 정리본 Top 3") + "</h2>" +
+      '<ol>' + items.map(function (it, i) {
+        var href = safeUrl(it.href) || ("#" + (it.id || ""));
+        var pdf = safeUrl(it.pdf);
+        return "<li><a href=\"" + esc(href) + "\"" + trackAttr("top3:" + (it.id || i)) + "><b>" + esc((it.no ? it.no + " · " : "") + (it.title || "")) + "</b>" +
+          (it.tag ? "<small>" + esc(it.tag) + "</small>" : "") + "</a>" +
+          (pdf ? '<a class="btn sub" href="' + esc(pdf) + '" download' + trackAttr("top3-pdf:" + (it.id || i)) + ">PDF</a>" : "") +
+          "</li>";
+      }).join("") + "</ol></section>";
+  }
+
+  var copyTexts = {};
+
+  function copyNow(btn) {
+    var item = copyTexts[btn.getAttribute("data-copy")];
+    if (!item) return;
+    var label = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", label);
+    function done(ok) {
+      if (!ok && item.file) { location.href = item.file; return; }   // 복사가 막힌 브라우저: 글만 있는 파일을 연다
+      btn.textContent = ok ? "복사했어요" : "복사하지 못했어요";
+      setTimeout(function () { btn.textContent = label; }, 2500);
+    }
+    function old() {
+      var ta = document.createElement("textarea");
+      ta.value = item.text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, item.text.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(item.text).then(function () { done(true); }, old);
+    else old();
+  }
+
   function renderHandout(b) {
     var pdf = safeUrl(b.pdf);
     var page = safeUrl(b.href);
@@ -75,6 +120,11 @@
       ? '<a class="btn" href="' + esc(pdf) + '" download' + trackAttr("handout:" + (b.id || b.no)) + ">PDF 받기</a>"
       : '<span class="btn wait">PDF 준비 중</span>';
     if (page) btn += '<a class="btn sub" href="' + esc(page) + '">이 편만 보기</a>';
+    // 정리본 PDF는 그림이라 글자를 못 고른다. copy_text 가 있는 편은 버튼 한 번으로 복사.
+    if (b.copy_text) {
+      copyTexts[b.id || ""] = { text: b.copy_text, file: safeUrl(b.copy) };
+      btn += '<button type="button" class="btn sub" data-copy="' + esc(b.id || "") + '"' + trackAttr("copy:" + (b.id || b.no)) + ">" + esc(b.copy_label || "글 복사") + "</button>";
+    }
     return '<article class="card" id="' + esc(b.id || "") + '" data-q="' + esc([b.no, b.tag, b.title, b.body].join(" ")) + '">' +
       stickers(b.stickers) +
       '<div class="no">' + esc(b.no || "") + (b.tag ? " · " + esc(b.tag) : "") + "</div>" +
@@ -222,7 +272,7 @@
     var href = safeUrl(form.fallback_href);
     if (!href) return "";
     return '<a class="linkbtn" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' + trackAttr("inquiry") + ">" +
-      "<span><b>" + esc(form.fallback_label || "이야기하기") + "</b><small>릴스 댓글이나 디엠으로 남겨 주세요</small></span><span>→</span></a>";
+      "<span><b>" + esc(form.fallback_label || "이야기하기") + "</b><small>정리본은 프로필 링크</small></span><span>→</span></a>";
   }
 
   function renderBlock(b, page, now) {
@@ -232,6 +282,7 @@
         return '<div class="sec" data-sec="1"><h2>' + esc(b.label || b.title || "") + "</h2>" +
           (b.lead ? "<p>" + esc(b.lead) + "</p>" : "") + "</div>";
       case "handout": return renderHandout(b);
+      case "top3": return renderTop3(b);
       case "link": return renderLink(b);
       case "text": return '<div class="tip" data-q="' + esc(b.body || "") + '">' + esc(b.body || "") + "</div>";
       case "image": {
@@ -360,6 +411,8 @@
       if (msg) msg.textContent = needle ? (shown ? shown + "개를 찾았어요" : "맞는 항목이 없어요") : "";
     });
     document.addEventListener("click", function (e) {
+      var c = e.target.closest("[data-copy]");
+      if (c) copyNow(c);
       var a = e.target.closest("[data-track]");
       if (!a || !window.goatcounter || !window.goatcounter.count) return;
       window.goatcounter.count({ path: a.getAttribute("data-track"), title: a.getAttribute("data-track"), event: true });
